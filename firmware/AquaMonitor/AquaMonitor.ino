@@ -14,6 +14,15 @@
                             // under different names -- esp_eap_client_set_identity/username/
                             // password below would need to become esp_wifi_sta_wpa2_ent_set_*).
 
+// WiFi-Enterprise login lives in secrets.h (gitignored): copy secrets.example.h to secrets.h
+// and fill it in. Without it the sketch still builds, and WiFi is provisioned over USB.
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#define WIFI_ENTERPRISE_IDENTITY ""
+#define WIFI_ENTERPRISE_PASSWORD ""
+#endif
+
 #define ONE_WIRE_BUS 13 // NOT GPIO12 -- that's a boot-strapping pin (controls flash voltage) and
                         // the DS18B20's required pull-up resistor would hold it HIGH at reset,
                         // which can prevent the board from booting at all.
@@ -43,8 +52,8 @@ const float adcVref = 5.0;
 const char* enterpriseSsid = "@JumboPlus"; // NOT "@JumboPlus5GHz" -- ESP32 has no 5GHz radio at
                                             // all (2.4GHz 802.11b/g/n only), so a 5GHz-only SSID
                                             // can never be joined regardless of credentials/certs.
-const char* enterpriseIdentity = "phitsupha.a@cmu.ac.th";
-const char* enterprisePassword = "Pp2002**";
+const char* enterpriseIdentity = WIFI_ENTERPRISE_IDENTITY;
+const char* enterprisePassword = WIFI_ENTERPRISE_PASSWORD;
 const int backendPort = 8080;
 
 // Currently-active WiFi credentials, loaded from NVS at boot and updated in-memory whenever a

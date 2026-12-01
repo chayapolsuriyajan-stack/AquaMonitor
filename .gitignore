@@ -35,3 +35,6 @@ graphify-out/
 .playwright-cli/
 frontend/node_modules/
 frontend/dist/
+
+# WiFi credentials for the ESP32 sketch
+firmware/AquaMonitor/secrets.h
